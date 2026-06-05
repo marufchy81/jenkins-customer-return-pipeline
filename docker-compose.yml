@@ -1,0 +1,24 @@
+version: "3.9"
+
+services:
+  return-policy-service:
+    build:
+      context: .
+      target: runtime
+    image: return-policy-service:local
+    container_name: return-policy-service
+    ports:
+      - "8000:8000"
+    environment:
+      ENV: development
+      DEBUG: "true"
+      STANDARD_RETURN_WINDOW: "30"
+      ELECTRONICS_RETURN_WINDOW: "15"
+      APPAREL_RETURN_WINDOW: "60"
+      REFUND_PROCESSING_DAYS: "5"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
